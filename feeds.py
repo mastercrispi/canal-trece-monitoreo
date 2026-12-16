@@ -87,6 +87,14 @@ FUENTES = [
     ("Finagro", "https://www.finagro.com.co/rss.xml", "oficial"),
     ("Colfuturo", "https://www.colfuturo.org/rss.xml", "oficial"),
     ("Estímulos Cultura Tolima", "https://estimulos.culturatolima.gov.co/feed/", "oficial"),
+    # Naturaleza, animales y campo (probados el 16 dic 2026)
+    ("CAM (Huila)", "https://www.cam.gov.co/prensa/blog/feed/", "oficial"),
+    ("Corporinoquia", "http://www.corporinoquia.gov.co/la-corporacion/noticias.feed?type=rss", "oficial"),
+    ("IDPYBA (animales Bogotá)", "https://www.animalesbog.gov.co/index.php/noticias-pyba?format=feed&type=rss", "oficial"),
+    ("Fedearroz", "https://fedearroz.com.co/feed/", "oficial"),
+    ("Contexto Ganadero", "https://www.contextoganadero.com/feed.xml", "medio"),
+    ("Agronegocios", "https://www.agronegocios.co/rss", "medio"),
+    ("El Tiempo Medio Ambiente", "https://www.eltiempo.com/rss/vida_medio-ambiente.xml", "medio"),
 ]
 
 # Secciones sin feed que se leen desde la página (enlaces bajo un prefijo). Fecha: la del JSON-LD si
@@ -165,6 +173,19 @@ EJES = [
                  "alumbrado", "alumbrados", "pueblos patrimonio", "ecoturismo", "vacaciones", "tarifas parques",
                  "cormacarena", "laguna de guatavita", "chingaza", "el cocuy", "iguaque", "sumapaz", "tatacoa",
                  "villa de leyva", "guatavita", "cruceros", "glamping", "escapadas", "aviturismo", "ocupacion hotelera"]),
+    # Línea de naturaleza visual y campo (16 dic 2026). En la web se publica según la guía de ejes
+    # (Región/ambiente, Turismo o Educación); aquí es un eje de detección.
+    ("Naturaleza y campo", ["naturaleza", "biodiversidad", "fauna", "fauna silvestre", "flora", "especies",
+                            "endemica", "endemicas", "endemico", "aves", "avistamiento de aves", "pajareo",
+                            "global big day", "october big day", "ebird", "migratorias", "jaguar", "oso de anteojos",
+                            "oso andino", "danta", "delfin rosado", "condor", "frailejon", "frailejones", "paramo",
+                            "paramos", "humedal", "humedales", "laguna", "lagunas", "cascada", "cascadas",
+                            "deforestacion", "reserva natural", "area protegida", "rescate de fauna", "trafico de fauna",
+                            "animales", "mascotas", "maltrato animal", "esterilizacion", "adopcion",
+                            "ley angel", "campesinos", "agro", "agricultura", "cosecha", "cafe", "cafeteros",
+                            "precio del cafe", "arroz", "ganaderia", "ganaderos", "aftosa", "ica", "aunap", "veda",
+                            "subienda", "pesca", "sipsa", "corabastos", "precios de los alimentos", "agroexpo",
+                            "idpyba", "humboldt", "sinchi", "ideam", "orquideas", "palma de cera", "guayacanes"]),
 ]
 
 LUGARES = {
@@ -375,7 +396,7 @@ def relevante(t):
         return True
     if t["eje"] in ("Servicio ciudadano", "Elecciones"):
         return True
-    if t["eje"] == "Turismo":
+    if t["eje"] in ("Turismo", "Naturaleza y campo"):
         return True
     if t["eje"] in EJES_PAIS and contiene(norm(t["titulo"]), FIESTAS_PAIS):
         return True
