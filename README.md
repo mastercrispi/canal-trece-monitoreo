@@ -1,6 +1,6 @@
 # Script de feeds del monitoreo de Canal Trece
 
-Lee los feeds de medios y fuentes oficiales tres veces al día (hacia las 7:10, 11:10 y 3:10, hora de Colombia), agrupa los titulares por tema, propone eje y lugar, revisa si canaltrece.com.co ya tiene algo parecido y deja el resultado en `informes/ultimo.md`. Corre gratis en GitHub Actions.
+Lee los feeds de medios y fuentes oficiales tres veces al día (hacia las 7:40, 11:40 y 3:40, hora de Colombia), agrupa los titulares por tema, propone eje y lugar, revisa si canaltrece.com.co ya tiene algo parecido y deja el resultado en `informes/ultimo.md`. Corre gratis en GitHub Actions.
 
 ## Montaje (una sola vez)
 

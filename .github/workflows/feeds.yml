@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
   schedule:
     # Hora de Colombia = UTC - 5. Puede retrasarse unos minutos.
-    - cron: "10 12 * * *"   # ~7:10 a. m. Colombia, antes de la pasada de las 7:38
-    - cron: "10 16 * * *"   # ~11:10 a. m. Colombia, antes de la pasada de las 11:38
-    - cron: "10 20 * * *"   # ~3:10 p. m. Colombia, antes de la pasada de las 3:38
+    - cron: "40 12 * * *"   # ~7:40 a. m. Colombia, antes de la pasada de las 8:08
+    - cron: "40 16 * * *"   # ~11:40 a. m. Colombia, antes de la pasada de las 12:08
+    - cron: "40 20 * * *"   # ~3:40 p. m. Colombia, antes de la pasada de las 4:08
 
 permissions:
   contents: write
