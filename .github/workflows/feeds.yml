@@ -1,0 +1,35 @@
+name: Revisar feeds
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Hora de Colombia = UTC - 5. Puede retrasarse unos minutos.
+    - cron: "10 12 * * *"   # ~7:10 a. m. Colombia, antes de la pasada de las 7:38
+    - cron: "10 16 * * *"   # ~11:10 a. m. Colombia, antes de la pasada de las 11:38
+    - cron: "10 20 * * *"   # ~3:10 p. m. Colombia, antes de la pasada de las 3:38
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer feeds y armar informe
+        run: python feeds.py --horas 24
+      - name: Guardar informe
+        run: |
+          git config user.name "monitoreo-canal-trece"
+          git config user.email "monitoreo@canaltrece.com.co"
+          git add informes vistos.json
+          git diff --cached --quiet || git commit -m "Informe de feeds"
+          git pull --rebase origin main
+          git push
