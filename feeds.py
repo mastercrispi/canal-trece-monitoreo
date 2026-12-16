@@ -89,6 +89,13 @@ FUENTES = [
     ("Estímulos Cultura Tolima", "https://estimulos.culturatolima.gov.co/feed/", "oficial"),
 ]
 
+# Secciones sin feed que se leen desde la página (enlaces bajo un prefijo). Fecha: la del JSON-LD si
+# la trae; si no, la hora de lectura (el estado vistos.json evita repetirlas).
+PAGINAS = [
+    ("La Kalle (servicio)", "https://lakalle.bluradio.com/sociedad/informacion-de-servicio",
+     "https://lakalle.bluradio.com/sociedad/informacion-de-servicio/", "medio"),
+]
+
 MANUALES = ("Tropicana (servicio), Pulzo, Noticias Caracol, RCN Radio, La FM, Blu Radio por departamento, "
             "Diario del Huila, Llano 7 Días, Periódico del Meta, El Diario (Tunja), El Olfato, Futbolred, "
             "IDT, Gobernación de Arauca, Corpoturismo, Caldas es Natural, SGC (boletines volcánicos)")
@@ -124,7 +131,8 @@ EJES = [
                             "concurso docente", "vacantes", "feria de empleo", "ferias de empleo", "trabajo si hay",
                             "jovenes en paz", "ruta milagro", "indemnizacion", "indemnizaciones", "prematricula",
                             "polvora", "ley de rescate", "casanare joven", "inscripciones abiertas",
-                            "cierre de inscripciones"]),
+                            "cierre de inscripciones", "portabilidad", "jornada laboral", "horario laboral",
+                            "descanso remunerado", "edad de pension", "licencia de conduccion"]),
     ("Infancia", ["para ninos", "infantil", "infantiles", "la banda de andy", "kids", "cuentos para ninos",
                   "vacaciones recreativas", "planes para ninos", "bibliovacaciones"]),
     ("Deporte", ["futbol", "partido", "partidos", "liga betplay", "dimayor", "gol", "millonarios", "santa fe",
@@ -374,6 +382,33 @@ def relevante(t):
     return t["eje"] is not None and len(t["medios"]) >= 2
 
 
+def leer_pagina(url, prefijo):
+    """Titulares de una sección sin feed: enlaces que empiezan por el prefijo, con fecha si la hay."""
+    import html as _html
+    h = descargar(url).decode("utf-8", "replace")
+    fechas = {}
+    for bloque in re.findall(r"<script[^>]+ld\+json[^>]*>(.*?)</script>", h, re.S):
+        for u, f in re.findall(r'"url"\s*:\s*"([^"]+)"[^{}]*?"datePublished"\s*:\s*"([^"]+)"', bloque):
+            fechas[u] = f
+        for f, u in re.findall(r'"datePublished"\s*:\s*"([^"]+)"[^{}]*?"url"\s*:\s*"([^"]+)"', bloque):
+            fechas.setdefault(u, f)
+    textos = {}
+    for u, t in re.findall(r'<a[^>]+href="(%s[^"#?]+)"[^>]*>(.*?)</a>' % re.escape(prefijo), h, re.S):
+        t = " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", t)).split())
+        if len(t) > len(textos.get(u, "")):
+            textos[u] = t
+    salida, vistos_url = [], set()
+    for u, titulo in textos.items():
+        if len(titulo) < 15:
+            slug = u.rstrip("/").rsplit("/", 1)[-1]
+            slug = re.sub(r"-[a-z]{2}\d{2}$", "", slug)
+            titulo = slug.replace("-", " ").capitalize()
+        vistos_url.add(u)
+        f = fecha(fechas[u]) if u in fechas else datetime.now(timezone.utc)
+        salida.append((titulo, u, f, []))
+    return salida
+
+
 TENDENCIAS_URL = "https://trends.google.com/trending/rss?geo=CO"
 HT = "{https://trends.google.com/trending/rss}"
 
@@ -419,6 +454,20 @@ def main():
                              "cats": cats})
             n += 1
         print(f"{nombre}: {len(datos)} en el feed, {n} nuevas en la ventana")
+
+    for nombre, url, prefijo, tipo in PAGINAS:
+        try:
+            datos = leer_pagina(url, prefijo)
+        except Exception as e:  # noqa: BLE001
+            fallos.append(f"{nombre}: {type(e).__name__} {str(e)[:80]}")
+            continue
+        n = 0
+        for titulo, enlace, f, cats in datos:
+            if f is None or f < limite or enlace in vistos:
+                continue
+            entradas.append({"medio": nombre, "tipo": tipo, "titulo": titulo, "url": enlace, "fecha": f, "cats": cats})
+            n += 1
+        print(f"{nombre}: {len(datos)} en la página, {n} nuevas en la ventana")
 
     try:
         tendencias = leer_tendencias()
