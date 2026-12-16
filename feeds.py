@@ -374,6 +374,26 @@ def relevante(t):
     return t["eje"] is not None and len(t["medios"]) >= 2
 
 
+TENDENCIAS_URL = "https://trends.google.com/trending/rss?geo=CO"
+HT = "{https://trends.google.com/trending/rss}"
+
+
+def leer_tendencias():
+    """Búsquedas en tendencia en Colombia (Google Trends, últimas horas): término, tráfico y noticias."""
+    raiz = ET.fromstring(descargar(TENDENCIAS_URL))
+    salida = []
+    for it in raiz.iter("item"):
+        noticias = [((n.findtext(f"{HT}news_item_title") or "").strip(),
+                     (n.findtext(f"{HT}news_item_url") or "").strip(),
+                     (n.findtext(f"{HT}news_item_source") or "").strip())
+                    for n in it.findall(f"{HT}news_item")]
+        salida.append({"termino": (it.findtext("title") or "").strip(),
+                       "trafico": (it.findtext(f"{HT}approx_traffic") or "").strip(),
+                       "fecha": fecha(it.findtext("pubDate") or ""),
+                       "noticias": noticias})
+    return salida
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--horas", type=int, default=24)
@@ -399,6 +419,12 @@ def main():
                              "cats": cats})
             n += 1
         print(f"{nombre}: {len(datos)} en el feed, {n} nuevas en la ventana")
+
+    try:
+        tendencias = leer_tendencias()
+    except Exception as e:  # noqa: BLE001
+        tendencias = []
+        fallos.append(f"Google Trends: {type(e).__name__} {str(e)[:80]}")
 
     temas = agrupar(entradas)
     candidatos = [t for t in temas if relevante(t)]
@@ -426,6 +452,22 @@ def main():
     L.append(f"Ventana: últimas {args.horas} h. Entradas nuevas: {len(entradas)}. Temas: {len(temas)} "
              f"({len(candidatos)} relevantes para la cobertura). Solo titulares y enlaces: los datos se "
              "verifican en la fuente primaria al producir. Eje y lugar son una propuesta por palabras.")
+    L += ["", "## Tendencias de búsqueda en Colombia (Google Trends)", "",
+          "Lo que la gente está buscando ahora. Tráfico aproximado de Google; el eje y el lugar son una propuesta.", "",
+          "| Búsqueda | Tráfico | Eje probable | Lugar | ¿Ya en canaltrece.com.co? | Noticia de referencia |",
+          "|---|---|---|---|---|---|"]
+    for tr in tendencias:
+        texto_tr = tr["termino"] + " " + " ".join(n[0] for n in tr["noticias"][:3])
+        eje_tr = eje_de(texto_tr) or "—"
+        lug_tr = ", ".join(sorted(set(lugares_de(texto_tr)))) or "—"
+        tt = set(tokens(tr["termino"]))
+        hallado = [x for x in buscar_en_sitio(tr["termino"])
+                   if tt and len(tt & set(tokens(x[0]))) >= min(2, len(tt))][:1]
+        marca_tr = f"Parecida: [{hallado[0][0][:45]}]({hallado[0][1]}) {hallado[0][2]}" if hallado else "No encontrado"
+        ref = f"[{tr['noticias'][0][0][:70].replace('|', '/')}]({tr['noticias'][0][1]}) ({tr['noticias'][0][2]})" if tr["noticias"] else "—"
+        L.append(f"| {tr['termino'].replace('|', '/')} | {tr['trafico']} | {eje_tr} | {lug_tr} | {marca_tr} | {ref} |")
+    if not tendencias:
+        L.append("| (no se pudo leer Google Trends en esta corrida) | | | | | |")
     L += ["", "## Radar", "", "| Tema | Eje probable | Lugar | Medios | Oficial | ¿Ya en canaltrece.com.co? | Enlaces |",
           "|---|---|---|---|---|---|---|"]
     for t in candidatos[:45]:
@@ -446,6 +488,10 @@ def main():
     texto = "\n".join(L)
 
     INFORMES.mkdir(exist_ok=True)
+    salud = INFORMES / "salud-fuentes.log"
+    previas = salud.read_text(encoding="utf-8").splitlines() if salud.exists() else []
+    nuevas = [f"{hora:%Y-%m-%d %H:%M} | {f}" for f in fallos] or [f"{hora:%Y-%m-%d %H:%M} | todas las fuentes abrieron"]
+    salud.write_text("\n".join((previas + nuevas)[-600:]) + "\n", encoding="utf-8")
     (INFORMES / "ultimo.md").write_text(texto, encoding="utf-8")
     (INFORMES / f"{hora:%Y-%m-%d_%H%M}.md").write_text(texto, encoding="utf-8")
     for p in sorted(INFORMES.glob("20*.md"))[:-20]:
