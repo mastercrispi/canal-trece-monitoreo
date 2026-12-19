@@ -10,3 +10,18 @@
 2026-12-18 16:08 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
 2026-12-19 08:20 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
 2026-12-19 12:10 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
+2026-12-19 16:01 | Radio Nacional: HTTPError HTTP Error 403: Forbidden
+2026-12-19 16:01 | Radiónica: HTTPError HTTP Error 403: Forbidden
+2026-12-19 16:01 | ICFES: HTTPError HTTP Error 403: Forbidden
+2026-12-19 16:01 | Tolima Turismo: URLError <urlopen error [Errno 101] Network is unreachable>
+2026-12-19 16:01 | 95.6 FM Boyacá: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | Corpoguavio: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | Feria de Cali: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | Carnaval de Barranquilla: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | Carnaval de Pasto: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | Comfamiliar Huila: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | Comfatolima: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | COMCAJA: ParseError mismatched tag: line 93, column 2
+2026-12-19 16:01 | Estímulos Cultura Tolima: URLError <urlopen error [Errno 101] Network is unreachable>
+2026-12-19 16:01 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
+2026-12-19 16:01 | La Kalle (servicio): HTTPError HTTP Error 403: Forbidden
