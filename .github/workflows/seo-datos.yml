@@ -1,0 +1,28 @@
+name: Datos de Search Console y GA4
+
+on:
+  schedule:
+    - cron: "20 11 * * 1"   # lunes ~6:20 a. m. Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/337309592157/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: monitoreo-lectura@canal-trece-monitoreo.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-auth requests
+      - run: python seo_datos.py
+        env:
+          HOJA_ID: "1hpWbvr1ltJMetMXxqMsiNOF6_tMMTA6PwVYoqhOBxQU"
+          GA4_PROPIEDAD: "318164191"
