@@ -20,7 +20,8 @@ import os
 import sys
 
 import google.auth
-from google.auth.transport.requests import AuthorizedSession
+from google.auth.transport.requests import AuthorizedSession, Request
+from google.oauth2.credentials import Credentials
 
 SITIO = "https://canaltrece.com.co/"
 GA4 = os.environ.get("GA4_PROPIEDAD", "318164191")
@@ -31,7 +32,19 @@ SCOPES = [
     "https://www.googleapis.com/auth/spreadsheets",
 ]
 
-cred, _ = google.auth.default(scopes=SCOPES)
+if os.environ.get("OAUTH_REFRESH_TOKEN"):
+    # Cuenta del canal (canaltrececo@gmail.com), solo lectura en GSC y GA4.
+    cred = Credentials(
+        None,
+        refresh_token=os.environ["OAUTH_REFRESH_TOKEN"],
+        client_id=os.environ["OAUTH_CLIENT_ID"],
+        client_secret=os.environ["OAUTH_CLIENT_SECRET"],
+        token_uri="https://oauth2.googleapis.com/token",
+        scopes=SCOPES,
+    )
+    cred.refresh(Request())
+else:
+    cred, _ = google.auth.default(scopes=SCOPES)
 s = AuthorizedSession(cred)
 
 hoy = dt.date.today()
