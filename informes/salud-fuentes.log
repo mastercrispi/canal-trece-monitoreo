@@ -57,3 +57,13 @@
 2026-12-24 16:29 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
 2026-12-24 19:39 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
 2026-12-25 13:58 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
+2026-12-25 16:35 | Vive el Meta: HTTPError HTTP Error 403: Forbidden
+2026-12-25 16:35 | Tolima Turismo: URLError <urlopen error [Errno 101] Network is unreachable>
+2026-12-25 16:35 | 95.6 FM Boyacá: ParseError mismatched tag: line 93, column 2
+2026-12-25 16:35 | Corpoguavio: ParseError mismatched tag: line 93, column 2
+2026-12-25 16:35 | Feria de Cali: ParseError mismatched tag: line 93, column 2
+2026-12-25 16:35 | Carnaval de Barranquilla: ParseError mismatched tag: line 93, column 2
+2026-12-25 16:35 | Carnaval de Pasto: ParseError mismatched tag: line 93, column 2
+2026-12-25 16:35 | Comfamiliar Huila: ParseError mismatched tag: line 93, column 2
+2026-12-25 16:35 | Comfatolima: ParseError mismatched tag: line 93, column 2
+2026-12-25 16:35 | Estímulos Cultura Tolima: URLError <urlopen error [Errno 101] Network is unreachable>
