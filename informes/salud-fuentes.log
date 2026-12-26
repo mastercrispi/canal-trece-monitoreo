@@ -68,3 +68,5 @@
 2026-12-25 16:35 | Comfatolima: ParseError mismatched tag: line 93, column 2
 2026-12-25 16:35 | Estímulos Cultura Tolima: URLError <urlopen error [Errno 101] Network is unreachable>
 2026-12-25 19:30 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
+2026-12-26 12:49 | ONIC: HTTPError HTTP Error 500: Internal Server Error
+2026-12-26 12:49 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
