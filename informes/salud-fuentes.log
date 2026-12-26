@@ -67,3 +67,4 @@
 2026-12-25 16:35 | Comfamiliar Huila: ParseError mismatched tag: line 93, column 2
 2026-12-25 16:35 | Comfatolima: ParseError mismatched tag: line 93, column 2
 2026-12-25 16:35 | Estímulos Cultura Tolima: URLError <urlopen error [Errno 101] Network is unreachable>
+2026-12-25 19:30 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
