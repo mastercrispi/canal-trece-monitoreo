@@ -83,3 +83,10 @@
 2026-12-28 19:47 | ONIC: HTTPError HTTP Error 500: Internal Server Error
 2026-12-28 19:47 | Corporinoquia: TimeoutError timed out
 2026-12-28 19:47 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
+2026-12-28 22:11 | 95.6 FM Boyacá: ParseError mismatched tag: line 93, column 2
+2026-12-28 22:11 | Corpoguavio: ParseError mismatched tag: line 93, column 2
+2026-12-28 22:11 | Feria de Cali: ParseError mismatched tag: line 93, column 2
+2026-12-28 22:11 | Carnaval de Barranquilla: ParseError mismatched tag: line 93, column 2
+2026-12-28 22:11 | Carnaval de Pasto: ParseError mismatched tag: line 93, column 2
+2026-12-28 22:11 | Comfamiliar Huila: ParseError mismatched tag: line 93, column 2
+2026-12-28 22:11 | Comfatolima: ParseError mismatched tag: line 93, column 2
