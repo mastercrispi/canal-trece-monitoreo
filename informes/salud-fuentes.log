@@ -101,3 +101,5 @@
 2026-12-29 20:31 | El Nuevo Día: HTTPError HTTP Error 301: The HTTP server returned a redirect error that would lead to an 
 2026-12-29 20:31 | MiPutumayo: TimeoutError The read operation timed out
 2026-12-29 20:31 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
+2026-12-30 14:52 | ONIC: HTTPError HTTP Error 500: Internal Server Error
+2026-12-30 14:52 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
