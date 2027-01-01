@@ -110,3 +110,5 @@
 2026-12-30 20:16 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
 2026-12-31 15:10 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
 2026-12-31 17:11 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
+2026-12-31 20:36 | MiPutumayo: TimeoutError The read operation timed out
+2026-12-31 20:36 | Contexto Ganadero: HTTPError HTTP Error 429: Too Many Requests
